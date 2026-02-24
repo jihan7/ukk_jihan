@@ -1,0 +1,22 @@
+
+<?php 
+// koneksi database
+include 'koneksi.php';
+ 
+// menangkap data yang di kirim dari form
+$id = $_POST['id'];
+$nama_barang = $_POST['nama_barang'];
+$nama = $_POST['nama'];
+$alamat = $_POST['alamat'];
+$telepon = $_POST['telepon'];
+$tanggal_sewa = $_POST['tanggal_sewa'];
+$lama_sewa = $_POST['lama_sewa'];
+$total_bayar = $_POST['total_bayar'];
+$ststus = $_POST['ststus'];
+// menginput data ke database
+mysqli_query($conn,"insert into peminjaman_user values('','$nama_barang','$nama','$alamat','$telepon','$tanggal_sewa','$lama_sewa','$total_bayar','$ststus')");
+ 
+// mengalihkan halaman kembali ke index.php
+header("location:berhasil.php");
+ 
+?>
